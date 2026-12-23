@@ -311,7 +311,9 @@ a { color: var(--maroon); }
 /* ---------- Sections ---------- */
 .section { max-width: var(--max); margin: 0 auto; padding: 5rem 1.25rem; }
 .section--narrow { max-width: 720px; }
-.section--alt { max-width: 100%; background: var(--cream-alt); }
+/* Alternating bands: a heavier champagne veil over the shared floral (not a solid
+   stripe), so they read as part of the same background. */
+.section--alt { max-width: 100%; background: rgba(241, 229, 209, .72); }
 .section--alt > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
 .section-title {
   font-size: clamp(2rem, 5vw, 2.8rem);
