@@ -1,16 +1,20 @@
 /* ---------- Theme ---------- */
 :root {
-  --maroon: #6b1f2a;
-  --maroon-deep: #4d141d;
-  --marigold: #e8a33d;
-  --gold: #c9962b;
-  --cream: #fbf6ee;
-  --cream-alt: #f3e9da;
-  --ink: #2c2420;
+  --maroon: #5a0f20;          /* Bordeaux (main dark colour) */
+  --maroon-deep: #45101c;     /* deeper Bordeaux */
+  --marigold: #d6b274;        /* gold, for accents on Bordeaux */
+  --gold: #a5803f;            /* deeper gold, for accents on light backgrounds */
+  --cream: #f6eddf;           /* light page background */
+  --cream-alt: #f1e5d1;       /* champagne, event-card background */
+  --ink: #2a2224;             /* body text on light backgrounds */
   --muted: #8a7d72;
+  --soft-cream: #f4eadb;      /* names/text on Bordeaux */
   --max: 1080px;
   --serif: "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
   --sans: "Jost", "Noto Sans Devanagari", system-ui, sans-serif;
+  --script: "Pinyon Script", cursive;   /* hero couple names only */
+  /* faint paper grain (desaturated fractal noise) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
@@ -26,6 +30,20 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
+/* One continuous, faint floral wash behind the whole site (fixed, not tiled) */
+/* One continuous floral photo behind the whole site: fixed, so the page scrolls
+   over a single image (no tiling, no seam between sections). A soft cream veil
+   keeps text readable everywhere. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(246, 237, 223, .46), rgba(246, 237, 223, .46)),
+    url("../img/hero-bg.jpg") center center / cover no-repeat;
+  pointer-events: none;
+}
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0 0 .4em; }
 
@@ -36,9 +54,11 @@ a { color: var(--maroon); }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(251, 246, 238, .92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--cream-alt);
+  /* Frosted glass: see-through (floral/content show through, blurred) but legible */
+  background: rgba(247, 240, 229, .58);
+  backdrop-filter: blur(14px) saturate(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  border-bottom: 1px solid rgba(165, 128, 63, .18);
 }
 .nav-inner {
   max-width: var(--max);
@@ -50,21 +70,23 @@ a { color: var(--maroon); }
   gap: 4rem;
 }
 .brand {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: .05em;
-  color: var(--maroon);
+  display: flex;
+  align-items: center;
   text-decoration: none;
-  white-space: nowrap;
   flex-shrink: 0;
+  line-height: 0;
+}
+.brand img {
+  height: 52px;
+  width: auto;
+  display: block;
 }
 .nav-right { display: flex; align-items: center; gap: 1.5rem; flex: 1; min-width: 0; }
 .nav-links { display: flex; flex-wrap: nowrap; flex: 1; justify-content: space-between; gap: 1.5rem; }
 .nav-links a {
   font-size: .92rem;
   letter-spacing: .1em;
-  text-transform: uppercase;
+  text-transform: none;
   text-decoration: none;
   white-space: nowrap;
   color: var(--ink);
@@ -82,8 +104,8 @@ a { color: var(--maroon); }
 }
 /* Secondary nav: a permanent second row listing the current page's sections */
 .nav-sub {
-  border-top: 1px solid #ecdcc6;
-  background: rgba(243, 233, 218, .55);
+  border-top: 1px solid rgba(165, 128, 63, .16);
+  background: transparent;   /* shows the frosted nav behind it, one consistent glass bar */
 }
 .nav-sub-inner {
   max-width: var(--max);
@@ -97,7 +119,7 @@ a { color: var(--maroon); }
 .nav-sub a {
   font-size: .78rem;
   letter-spacing: .08em;
-  text-transform: uppercase;
+  text-transform: none;
   text-decoration: none;
   white-space: nowrap;
   color: var(--muted);
@@ -212,7 +234,13 @@ a { color: var(--maroon); }
     linear-gradient(160deg, var(--cream) 0%, var(--cream-alt) 100%);
 }
 .hero--home .hero-content { position: relative; z-index: 1; }
-.hero--sub { min-height: 48vh; }
+.hero--sub {
+  /* Sit behind the transparent sticky nav and share the site-wide floral */
+  margin-top: calc(-1 * var(--nav-h, 150px));
+  padding-top: calc(var(--nav-h, 150px) + 1rem);
+  min-height: 70vh;
+  background: transparent;
+}
 .hero--sub::after { display: none; }
 .hero::after {
   content: "";
@@ -223,7 +251,7 @@ a { color: var(--maroon); }
   transform: translateX(-50%);
 }
 .hero-kicker {
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: .35em;
   font-size: .72rem;
   color: var(--muted);
@@ -234,7 +262,7 @@ a { color: var(--maroon); }
   color: var(--maroon);
   margin: 0;
 }
-.hero-names span { display: block; font-style: italic; font-size: .45em; color: var(--marigold); font-weight: 500; }
+.hero-names span { display: block; font-style: italic; font-size: .38em; color: var(--marigold); font-weight: 500; margin: .1em 0; }
 .hero-tagline {
   font-family: var(--serif);
   font-style: italic;
@@ -243,20 +271,20 @@ a { color: var(--maroon); }
   margin: 0 0 1.4rem;
 }
 .hero-invite {
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: .3em;
   font-size: .8rem;
   color: var(--marigold);
   font-weight: 500;
-  margin: 1.2rem 0 0;
+  margin: .8rem 0 0;
 }
 .hero-date {
   font-family: var(--serif);
   font-size: clamp(1.3rem, 4vw, 2rem);
   letter-spacing: .12em;
-  margin: 1.2rem 0 .2rem;
+  margin: .8rem 0 .2rem;
 }
-.hero-place { letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; color: var(--muted); margin: 0 0 2rem; }
+.hero-place { letter-spacing: .2em; text-transform: none; font-size: .8rem; color: var(--muted); margin: 0 0 1.4rem; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
 
 /* ---------- Buttons ---------- */
@@ -267,7 +295,7 @@ a { color: var(--maroon); }
   color: var(--cream);
   text-decoration: none;
   letter-spacing: .15em;
-  text-transform: uppercase;
+  text-transform: none;
   font-size: .76rem;
   border-radius: 2px;
   transition: background .25s, transform .15s;
@@ -306,51 +334,104 @@ a { color: var(--maroon); }
 .muted { color: var(--muted); font-size: .95rem; }
 
 /* ---------- Schedule ---------- */
-.schedule { display: flex; flex-direction: column; gap: 2.5rem; }
+.schedule { display: flex; flex-direction: column; gap: 1.75rem; }
+html { interpolate-size: allow-keywords; }   /* enables height-auto transitions */
+
+/* ===== Schedule accordions: simple burgundy header bars ===== */
 .day-block {
-  background: var(--cream);
-  border: 1px solid #e6d8c4;
-  border-radius: 12px;
+  border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 12px 34px rgba(107,31,42,.08);
+  box-shadow: 0 10px 24px -16px rgba(74, 12, 20, .4);
 }
+/* Summary = the burgundy header bar / toggle */
 .day-head {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 1.5rem 3.2rem 1.5rem 1.8rem;
-  background: linear-gradient(120deg, var(--maroon), var(--maroon-deep));
-  color: var(--cream);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  padding: 1.05rem 3rem;
+  text-align: center;
   cursor: pointer;
   list-style: none;
+  background: linear-gradient(160deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+  transition: filter .25s ease;
 }
+.day-head:hover { filter: brightness(1.08); }
 .day-head::-webkit-details-marker { display: none; }
-.day-head::after {
-  content: "+";
-  position: absolute;
-  right: 1.8rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--marigold);
-  font-size: 1.5rem;
-  line-height: 1;
-}
-.day-block[open] > .day-head::after { content: "\2212"; }
+.day-head:focus-visible { outline: 2px solid var(--marigold); outline-offset: -4px; }
 .day-label {
   text-transform: uppercase;
-  letter-spacing: .24em;
-  font-size: .7rem;
+  letter-spacing: .3em;
+  font-size: .6rem;
   color: var(--marigold);
-  white-space: nowrap;
 }
-.day-date { margin: 0; color: var(--cream); font-size: 1.6rem; }
+.day-date {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3.4vw, 1.65rem);
+  letter-spacing: .01em;
+  line-height: 1.1;
+  color: var(--soft-cream);
+}
+/* small gold chevron on the right of the bar; rotates open/closed */
+.day-head::after {
+  content: "";
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid var(--marigold);
+  border-bottom: 1.5px solid var(--marigold);
+  transform: translateY(-65%) rotate(45deg);
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+.day-block[open] .day-head::after { transform: translateY(-35%) rotate(225deg); }
+
+/* The expanding content area */
+.day-block::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size .55s cubic-bezier(.22, 1, .36, 1),
+    opacity .3s ease .1s,
+    content-visibility .55s allow-discrete;
+  transition-behavior: allow-discrete;
+}
+.day-block[open]::details-content { block-size: auto; opacity: 1; }
+
+.scroll-paper {
+  padding: .6rem 1.4rem 1.4rem;
+  font-family: var(--serif);
+  color: var(--ink);
+  background: var(--cream);
+}
+
+/* Small gold divider (line · dot · line) for any paper sub-section */
+.scroll-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin: 1.4rem auto;
+  color: var(--gold);
+}
+.scroll-divider::before,
+.scroll-divider::after {
+  content: "";
+  height: 1px;
+  width: clamp(40px, 18%, 90px);
+  background: currentColor;
+}
 
 .schedule-table { width: 100%; border-collapse: collapse; }
 .schedule-table thead { background: var(--cream-alt); }
 .schedule-table th {
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: .14em;
   font-size: .66rem;
   font-weight: 500;
@@ -364,7 +445,9 @@ a { color: var(--maroon); }
   vertical-align: top;
 }
 .schedule-table tbody tr:nth-child(even) { background: rgba(243,233,218,.4); }
-.schedule-table tbody tr:hover { background: rgba(232,163,61,.10); }
+.schedule-table tbody tr { transition: background-color .22s ease; }
+.schedule-table tbody tr:hover,
+.schedule-table tbody tr:nth-child(even):hover { background-color: rgba(214,178,116,.34); }
 .schedule-table tr:last-child td { border-bottom: 0; }
 .schedule-table td:first-child {
   color: var(--maroon);
@@ -443,7 +526,7 @@ a { color: var(--maroon); }
   background: var(--maroon);
   color: var(--cream);
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: .08em;
   font-size: .62rem;
   font-weight: 600;
@@ -589,7 +672,7 @@ a { color: var(--maroon); }
   font-weight: 400;
   font-size: .68rem;
   letter-spacing: .14em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--muted);
   margin-top: .25rem;
 }
@@ -645,7 +728,7 @@ a { color: var(--maroon); }
 }
 .wip-badge {
   display: inline-block;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: .28em;
   font-size: .72rem;
   color: var(--marigold);
@@ -698,7 +781,7 @@ a { color: var(--maroon); }
 .gift-view {
   font-size: .74rem;
   letter-spacing: .12em;
-  text-transform: uppercase;
+  text-transform: none;
   text-decoration: none;
   color: var(--maroon);
   border-bottom: 1px solid transparent;
@@ -713,7 +796,7 @@ a { color: var(--maroon); }
   font-family: var(--sans);
   font-size: .74rem;
   letter-spacing: .12em;
-  text-transform: uppercase;
+  text-transform: none;
   padding: .55rem 1.1rem;
   border-radius: 3px;
   cursor: pointer;
@@ -816,7 +899,7 @@ a { color: var(--maroon); }
   color: var(--cream);
 }
 .footer-title { color: var(--cream); font-size: clamp(1.8rem, 5vw, 2.6rem); }
-.footer-date { letter-spacing: .15em; text-transform: uppercase; font-size: .78rem; opacity: .85; }
+.footer-date { letter-spacing: .15em; text-transform: none; font-size: .78rem; opacity: .85; }
 .footer-contact { margin-top: 1.5rem; }
 .site-footer a { color: var(--marigold); }
 
@@ -857,10 +940,164 @@ a { color: var(--maroon); }
   .schedule-table td { padding: 0; border: 0; }
   .schedule-table td:first-child {
     width: auto;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: .12em;
     font-size: .72rem;
   }
   .schedule-table td:nth-child(2) { font-size: 1.2rem; margin: .15rem 0 .25rem; }
   .schedule-table td:last-child { font-size: .95rem; }
+}
+
+/* ---------- Hero couple names in script (home landing area only) ---------- */
+/* The rest of the site, including sub-page hero titles, stays in Cormorant. */
+.hero--home .hero-names {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(3rem, 9vw, 5rem);
+  line-height: 1.0;
+}
+/* The capital S of "Sonali" in Imperial Script, sized to meet the T of Thomas. */
+.hero--home .hero-names .s-initial {
+  font-family: "Imperial Script", cursive;
+  font-size: 1.19em;
+  font-weight: 400;
+  line-height: 1;
+  display: inline;
+  font-style: normal;
+  color: inherit;
+}
+
+/* ---------- Scroll reveal (content eases up into view) ---------- */
+.js-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+  will-change: opacity, transform;
+}
+.js-reveal.in-view { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---------- Hero entrance (names, then date, then button, on load) ---------- */
+.hero--home .hero-content > * {
+  opacity: 0;
+  animation: heroRise .9s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+.hero--home .hero-names   { animation-delay: .20s; }
+.hero--home .hero-invite  { animation-delay: .70s; }
+.hero--home .hero-date    { animation-delay: .95s; }
+.hero--home .hero-place   { animation-delay: 1.15s; }
+.hero--home .hero-actions { animation-delay: 1.40s; }
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--home .hero-content > * { opacity: 1; animation: none; }
+}
+
+/* ---------- Royal dentelle landing hero (home) ---------- */
+.hero--home {
+  /* Sit behind the (transparent) sticky nav so the florals show through it */
+  margin-top: calc(-1 * var(--nav-h, 150px));
+  padding-top: calc(var(--nav-h, 150px) + .5rem);
+  padding-bottom: 1.5rem;
+  min-height: 100svh;
+  /* floral comes from the single fixed site-wide wash (body::before) */
+  background: transparent;
+  color: var(--ink);
+}
+.hero--home .hero-names { color: var(--maroon); }
+.hero--home .hero-names span { color: var(--maroon); }     /* ampersand, readable */
+.hero--home .hero-names .s-initial { color: inherit; }     /* S matches the name colour */
+.hero--home .hero-invite {
+  font-family: var(--serif);   /* Cormorant Garamond, the soft-line italic */
+  font-style: italic;
+  font-weight: 500;
+  color: var(--maroon);
+  font-size: 1.2rem;
+  letter-spacing: .1em;
+}
+.hero--home .hero-date { color: var(--maroon); }
+.hero--home .hero-place { color: #3f2817; font-weight: 500; }
+.hero--home::after { display: none; }   /* replaced by the filigree flourishes */
+.hero--home .btn {
+  background: transparent;
+  color: var(--maroon);
+  border: 1px solid rgba(90, 15, 32, .45);
+  box-shadow: none;
+  font-size: .78rem;
+  padding: .7rem 1.6rem;
+}
+.hero--home .btn:hover { background: rgba(90, 15, 32, .06); color: var(--maroon); border-color: var(--maroon); }
+
+/* Monogram crest atop the hero */
+.hero-monogram {
+  display: block;
+  width: clamp(96px, 18vw, 126px);
+  height: auto;
+  margin: 0 auto .8rem;
+  filter: drop-shadow(-0.6px -0.6px 0 rgba(255, 255, 255, .5))
+          drop-shadow(1px 1.2px .7px rgba(60, 20, 24, .32));
+}
+
+/* Single filigree flourish below the names */
+.hero--home .hero-content::after {
+  content: "";
+  display: block;
+  width: min(290px, 72%);
+  aspect-ratio: 724 / 176;
+  height: auto;
+  margin: 1rem auto 0;
+  background: var(--maroon);
+  opacity: .9;
+  filter: drop-shadow(0 1px 1px rgba(246, 237, 223, .5));
+  -webkit-mask: url("../img/invite-garland.png") center / contain no-repeat;
+  mask: url("../img/invite-garland.png") center / contain no-repeat;
+}
+
+/* Monogram in the footer (dark version) */
+.footer-monogram {
+  display: block;
+  width: clamp(96px, 18vw, 124px);
+  height: auto;
+  margin: 0 auto 1.3rem;
+}
+
+/* ---------- Royal French-Indian accents, site-wide ---------- */
+/* Refined, symmetric divider under every section title (hairlines + centre dot). */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 116px;
+  height: 7px;
+  margin: .85rem auto 0;
+  background:
+    linear-gradient(rgba(165, 128, 63, .5), rgba(165, 128, 63, .5)) left center / 46px 1px no-repeat,
+    linear-gradient(rgba(165, 128, 63, .5), rgba(165, 128, 63, .5)) right center / 46px 1px no-repeat,
+    radial-gradient(circle, var(--gold) 0 1.6px, transparent 2px) center / 9px 9px no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* Footer: a clean Bordeaux gradient with a filigree flourish above the names. */
+.site-footer {
+  background: linear-gradient(160deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+}
+/* (footer flourish replaced by the monogram crest above the title) */
+
+/* ---------- Adaptive nav over the hero (all pages) ---------- */
+/* Fully transparent while over the hero, snaps to solid cream on scroll. */
+.site-nav {
+  transition: background-color .35s ease, border-color .35s ease, backdrop-filter .35s ease;
+}
+.site-nav:not(.is-solid) {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.site-nav:not(.is-solid) .nav-sub {
+  background: transparent;
+  border-top-color: rgba(90, 15, 32, .14);
 }

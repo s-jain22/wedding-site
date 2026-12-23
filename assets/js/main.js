@@ -51,3 +51,23 @@ links.querySelectorAll("a").forEach((a) =>
   window.addEventListener("resize", setActive);
   setActive();
 })();
+
+// Transparent nav over the hero; solidify once the hero has scrolled past (all pages).
+(function () {
+  var nav = document.querySelector(".site-nav");
+  var hero = document.querySelector(".hero--home, .hero--sub");
+  if (!nav) return;
+  function setNavH() {
+    document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
+  }
+  function onScroll() {
+    var solid = hero
+      ? hero.getBoundingClientRect().bottom <= nav.offsetHeight + 4
+      : window.scrollY > 10;
+    nav.classList.toggle("is-solid", solid);
+  }
+  setNavH();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { setNavH(); onScroll(); });
+  onScroll();
+})();
