@@ -760,6 +760,7 @@ html { interpolate-size: allow-keywords; }   /* enables height-auto transitions 
 }
 .attire-tips li { margin-bottom: .35rem; }
 .attire-tips li::marker { color: var(--marigold); }
+.attire-tips strong { color: var(--maroon); font-weight: 600; }
 .attire-note {
   margin: .4rem 0 0;
   font-size: .92rem;

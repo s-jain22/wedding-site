@@ -176,7 +176,7 @@ const I18N = {
     dc3_name: "Varmala <span lang=\"hi\">(वरमाला)</span>",
     dc3_phon: "var-MAA-la",
     dc3_event: "Garlands, Rings &amp; Reception, The Big Day",
-    dc3_note: "<p class=\"attire-vibe\">The main celebration, from the garlands through to the evening reception, so dress up and enjoy it.</p><ul class=\"attire-tips\"><li>The dressiest day: lehengas, sarees, sherwanis, suits or a formal gown all fit right in.</li><li>Rich fabrics, silks, embroidery and a little sparkle for the evening.</li><li>Comfortable shoes help, there&rsquo;s standing, ceremony and plenty of dancing.</li></ul><p class=\"attire-note\">Ivory, pastels, pinks and blues are all lovely choices.</p>",
+    dc3_note: "<p class=\"attire-vibe\">The main celebration, from the garlands through to the evening reception, so dress up and enjoy it.</p><ul class=\"attire-tips\"><li><strong>For her:</strong> a lehenga, saree, sharara, gown or a formal evening dress.</li><li><strong>For him:</strong> a kurta, a Jodhpuri bandi set, an indo-western look, or a three-piece suit and tie.</li><li>Rich fabrics, silks, embroidery and a little sparkle for the evening.</li><li>Comfortable shoes help, there&rsquo;s standing, ceremony and plenty of dancing.</li></ul><p class=\"attire-note\">Ivory, pastels, pinks and blues, or richer jewel tones like emerald, navy and gold for the regal evening.</p>",
     dress_rent: "New to Indian outfits? You don&rsquo;t need to buy a thing. International guests can find rental and purchase shops in the <a href=\"international.html#outfits\">outfit guide</a>.",
 
     faq_title: "Good to Know",
@@ -281,7 +281,7 @@ const I18N = {
     dc3_name: "वरमाला",
     dc3_phon: "",
     dc3_event: "वरमाला, अंगूठियाँ और रिसेप्शन, मुख्य दिन",
-    dc3_note: "<p class=\"attire-vibe\">मुख्य उत्सव, वरमाला से लेकर शाम के रिसेप्शन तक, तो सज-धज कर आइए और इसका आनंद लीजिए।</p><ul class=\"attire-tips\"><li>यह सबसे सजने-धजने का दिन है: लहंगा, साड़ी, शेरवानी, सूट या कोई फ़ॉर्मल गाउन, सब जँचेंगे।</li><li>समृद्ध कपड़े, रेशम, कढ़ाई और शाम के लिए थोड़ी चमक।</li><li>आरामदेह जूते मददगार होंगे, खड़े रहना, रस्में और खूब नाच-गाना होगा।</li></ul><p class=\"attire-note\">आइवरी, पेस्टल, गुलाबी और नीला, सभी सुंदर विकल्प हैं।</p>",
+    dc3_note: "<p class=\"attire-vibe\">मुख्य उत्सव, वरमाला से लेकर शाम के रिसेप्शन तक, तो सज-धज कर आइए और इसका आनंद लीजिए।</p><ul class=\"attire-tips\"><li><strong>महिलाओं के लिए:</strong> लहंगा, साड़ी, शरारा, गाउन या कोई फ़ॉर्मल इवनिंग ड्रेस।</li><li><strong>पुरुषों के लिए:</strong> कुर्ता, जोधपुरी बंडी सेट, इंडो-वेस्टर्न लुक, या थ्री-पीस सूट और टाई।</li><li>समृद्ध कपड़े, रेशम, कढ़ाई और शाम के लिए थोड़ी चमक।</li><li>आरामदेह जूते मददगार होंगे, खड़े रहना, रस्में और खूब नाच-गाना होगा।</li></ul><p class=\"attire-note\">आइवरी, पेस्टल, गुलाबी और नीला, या शाम के शाही माहौल के लिए गहरे ज्वेल टोन जैसे एमराल्ड, नेवी और गोल्ड।</p>",
     dress_rent: "भारतीय परिधानों से अनजान हैं? आपको कुछ खरीदने की ज़रूरत नहीं। विदेशी अतिथि किराए और खरीद की दुकानें <a href=\"international.html#outfits\">परिधान गाइड</a> में पा सकते हैं।",
 
     faq_title: "जानने योग्य बातें",
@@ -468,7 +468,7 @@ const I18N = {
     dc3_name: "Varmala <span lang=\"hi\">(वरमाला)</span>",
     dc3_phon: "var-MAA-la",
     dc3_event: "Guirlandes, alliances &amp; réception, le grand jour",
-    dc3_note: "<p class=\"attire-vibe\">La célébration principale, des guirlandes jusqu&rsquo;à la réception du soir, alors mettez-vous sur votre trente et un.</p><ul class=\"attire-tips\"><li>Le jour le plus habillé : lehenga, sari, sherwani, costume ou robe de soirée, tout a sa place.</li><li>Étoffes riches, soies, broderies et une touche d&rsquo;éclat pour la soirée.</li><li>Des chaussures confortables aident, il y aura de la station debout, des cérémonies et beaucoup de danse.</li></ul><p class=\"attire-note\">L&rsquo;ivoire, les pastels, les roses et le bleu sont tous de jolis choix.</p>",
+    dc3_note: "<p class=\"attire-vibe\">La célébration principale, des guirlandes jusqu&rsquo;à la réception du soir, alors mettez-vous sur votre trente et un.</p><ul class=\"attire-tips\"><li><strong>Pour elles :</strong> un lehenga, un sari, un sharara, une robe longue ou une robe de soirée.</li><li><strong>Pour eux :</strong> un kurta, un ensemble bandi Jodhpuri, une tenue indo-occidentale, ou un costume trois-pièces avec cravate.</li><li>Étoffes riches, soies, broderies et une touche d&rsquo;éclat pour la soirée.</li><li>Des chaussures confortables aident, il y aura de la station debout, des cérémonies et beaucoup de danse.</li></ul><p class=\"attire-note\">L&rsquo;ivoire, les pastels, les roses et le bleu, ou des tons bijou plus profonds comme l&rsquo;émeraude, le bleu marine et l&rsquo;or pour la soirée royale.</p>",
     dress_rent: "Vous découvrez les tenues indiennes ? Pas besoin d&rsquo;acheter quoi que ce soit. Les invités internationaux trouveront des boutiques de location et d&rsquo;achat dans le <a href=\"international.html#outfits\">guide des tenues</a>.",
 
     faq_title: "Bon à savoir",
