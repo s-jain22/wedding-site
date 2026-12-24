@@ -3,7 +3,7 @@
 const I18N = {
   en: {
     nav_home: "Home",
-    nav_events: "Events", nav_venue: "Venue", nav_travel: "Getting There",
+    nav_events: "Itinerary", nav_venue: "Venue", nav_travel: "Getting There",
     nav_stay: "Stay", nav_attire: "Attire", nav_faq: "FAQ",
     nav_guide: "International Guest Guide",
     nav_guide_hint: "Opens our guide for international guests, on a separate page",
@@ -108,14 +108,13 @@ const I18N = {
     hero_invite: "Join us as we celebrate love",
     hero_date: "22 &ndash; 24 February 2027",
     hero_place: "Ridhi Resorts &middot; Jaipur, India",
-    hero_cta: "View the celebrations",
+    hero_cta: "View the itinerary",
 
     welcome_title: "Welcome",
-    welcome_p1: "We are so happy to have you with us as we celebrate our wedding in the beautiful pink city of Jaipur. Whether you are travelling from across India or across the world, this page has everything you need: where to be, when to be there, and how to get the most out of your trip.",
-    welcome_p2: "Take your time exploring. If anything is unclear, our contacts are at the bottom of the page.",
+    welcome_p1: "We&rsquo;re so happy to have you with us to celebrate our wedding in Jaipur. This page has everything you need: where to be, when, and how to make the most of your trip.",
 
-    cel_title: "The Celebrations",
-    cel_sub: "2.5 days of festivities. Many of the events are traditional Indian ceremonies, we&rsquo;ve added a short note on each so everyone can follow along. Timings are indicative and may shift slightly.",
+    cel_title: "The Itinerary",
+    cel_sub: "Many of the events are traditional Indian ceremonies, so we&rsquo;ve added a short note on each so everyone can follow along. Timings are indicative and may shift slightly.",
     day1_label: "Day 1", day1_date: "22 February 2027",
     day2_label: "Day 2", day2_date: "23 February 2027",
     day3_label: "Day 3", day3_date: "24 February 2027",
@@ -192,7 +191,7 @@ const I18N = {
 
   hi: {
     nav_home: "होम",
-    nav_events: "कार्यक्रम", nav_venue: "स्थल", nav_travel: "कैसे पहुँचें",
+    nav_events: "कार्यक्रम सूची", nav_venue: "स्थल", nav_travel: "कैसे पहुँचें",
     nav_stay: "ठहराव", nav_attire: "परिधान", nav_faq: "सामान्य प्रश्न",
     nav_guide: "अंतरराष्ट्रीय अतिथि गाइड",
     nav_guide_hint: "अंतरराष्ट्रीय अतिथियों के लिए हमारी गाइड, एक अलग पेज पर खुलेगी",
@@ -215,14 +214,13 @@ const I18N = {
     hero_invite: "हमारे साथ प्रेम का उत्सव मनाइए",
     hero_date: "22 &ndash; 24 फ़रवरी 2027",
     hero_place: "रिद्धि रिज़ॉर्ट्स &middot; जयपुर, भारत",
-    hero_cta: "समारोह देखें",
+    hero_cta: "कार्यक्रम सूची देखें",
 
     welcome_title: "स्वागत है",
-    welcome_p1: "जयपुर की खूबसूरत गुलाबी नगरी में हमारी शादी के इस उत्सव में आपका साथ पाकर हमें बेहद खुशी है। आप भारत के किसी कोने से आ रहे हों या दुनिया के, इस पृष्ठ पर आपकी ज़रूरत की हर जानकारी है: कहाँ पहुँचना है, कब पहुँचना है, और अपनी यात्रा का पूरा आनंद कैसे लेना है।",
-    welcome_p2: "आराम से देखिए। अगर कुछ स्पष्ट न हो, तो पृष्ठ के नीचे हमारे संपर्क दिए गए हैं।",
+    welcome_p1: "जयपुर में हमारी शादी के इस उत्सव में आपका स्वागत है। इस पृष्ठ पर आपकी ज़रूरत की हर जानकारी है: कहाँ पहुँचना है, कब, और अपनी यात्रा का पूरा आनंद कैसे लेना है।",
 
-    cel_title: "समारोह",
-    cel_sub: "ढाई दिनों का उत्सव। हर कार्यक्रम के साथ एक छोटा-सा विवरण दिया गया है ताकि सभी अतिथि साथ चल सकें। समय अनुमानित है और इसमें थोड़ा बदलाव हो सकता है।",
+    cel_title: "कार्यक्रम सूची",
+    cel_sub: "कई कार्यक्रम पारंपरिक भारतीय रस्में हैं, इसलिए हर एक के साथ एक छोटा-सा विवरण दिया गया है ताकि सभी अतिथि साथ चल सकें। समय अनुमानित है और इसमें थोड़ा बदलाव हो सकता है।",
     day1_label: "दिन 1", day1_date: "22 फ़रवरी 2027",
     day2_label: "दिन 2", day2_date: "23 फ़रवरी 2027",
     day3_label: "दिन 3", day3_date: "24 फ़रवरी 2027",
@@ -299,7 +297,7 @@ const I18N = {
 
   fr: {
     nav_home: "Accueil",
-    nav_events: "Programme", nav_venue: "Lieu", nav_travel: "Accès",
+    nav_events: "Itinéraire", nav_venue: "Lieu", nav_travel: "Accès",
     nav_stay: "Hébergement", nav_attire: "Tenue", nav_faq: "FAQ",
     nav_guide: "Guide invités international",
     nav_guide_hint: "Ouvre notre guide pour les invités internationaux, sur une autre page",
@@ -404,14 +402,13 @@ const I18N = {
     hero_invite: "Rejoignez-nous pour célébrer l&rsquo;amour",
     hero_date: "22 &ndash; 24 février 2027",
     hero_place: "Ridhi Resorts &middot; Jaipur, Inde",
-    hero_cta: "Voir les célébrations",
+    hero_cta: "Voir l&rsquo;itinéraire",
 
     welcome_title: "Bienvenue",
-    welcome_p1: "Nous sommes très heureux de vous compter parmi nous pour célébrer notre mariage dans la magnifique ville rose de Jaipur. Que vous veniez de l&rsquo;autre bout de l&rsquo;Inde ou du monde, cette page contient tout ce qu&rsquo;il vous faut : où aller, quand y être, et comment profiter au mieux de votre séjour.",
-    welcome_p2: "Prenez votre temps pour explorer. Si quelque chose n&rsquo;est pas clair, nos contacts figurent en bas de page.",
+    welcome_p1: "Nous sommes ravis de vous accueillir pour célébrer notre mariage à Jaipur. Cette page contient tout ce qu&rsquo;il vous faut : où aller, quand, et comment profiter au mieux de votre séjour.",
 
-    cel_title: "Les Célébrations",
-    cel_sub: "2,5 jours de festivités. La plupart des événements sont des cérémonies indiennes traditionnelles, une courte note accompagne chacune pour que tout le monde puisse suivre. Les horaires sont indicatifs et peuvent légèrement changer.",
+    cel_title: "L&rsquo;Itinéraire",
+    cel_sub: "La plupart des événements sont des cérémonies indiennes traditionnelles, une courte note accompagne donc chacune pour que tout le monde puisse suivre. Les horaires sont indicatifs et peuvent légèrement changer.",
     day1_label: "Jour 1", day1_date: "22 février 2027",
     day2_label: "Jour 2", day2_date: "23 février 2027",
     day3_label: "Jour 3", day3_date: "24 février 2027",
