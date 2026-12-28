@@ -52,19 +52,17 @@ links.querySelectorAll("a").forEach((a) =>
   setActive();
 })();
 
-// Transparent nav over the hero; solidify once the hero has scrolled past (all pages).
+// Transparent nav at the very top of the hero; the frosted header takes over as
+// soon as you scroll, so page content passes under the glass instead of colliding
+// with the transparent nav links.
 (function () {
   var nav = document.querySelector(".site-nav");
-  var hero = document.querySelector(".hero--home, .hero--sub");
   if (!nav) return;
   function setNavH() {
     document.documentElement.style.setProperty("--nav-h", nav.offsetHeight + "px");
   }
   function onScroll() {
-    var solid = hero
-      ? hero.getBoundingClientRect().bottom <= nav.offsetHeight + 4
-      : window.scrollY > 10;
-    nav.classList.toggle("is-solid", solid);
+    nav.classList.toggle("is-solid", window.scrollY > 20);
   }
   setNavH();
   window.addEventListener("scroll", onScroll, { passive: true });
