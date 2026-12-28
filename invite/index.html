@@ -163,6 +163,15 @@ body{font-family:'Cormorant Garamond',serif;color:var(--cream);-webkit-tap-highl
 </main>
 <nav class="dots" id="dots" aria-label="Pages"></nav>
 
+<style>
+/* Desktop / landscape: keep the phone-shaped experience as a centred portrait
+   column on a cream field, instead of stretching the envelope full-bleed. The
+   cards already scale to the limiting dimension and centre, so they need nothing. */
+@media (min-aspect-ratio:5/7){
+  #intro{background:#ebe0cf}
+  .stage{left:50%;top:0;bottom:0;right:auto;width:min(100vw,calc(100svh*1500/2100));transform:translateX(-50%)}
+}
+</style>
 <script>
 {
 const env=document.getElementById('env'),intro=document.getElementById('intro'),deck=document.getElementById('deck'),dots=document.getElementById('dots');
